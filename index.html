@@ -1,0 +1,554 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>คู่มือเลเวลลิ่ง PoE2 ฉบับภาษาไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function() {
+    try {
+        var saved = localStorage.getItem('poe2-theme');
+        if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+        } else {
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+        }
+    } catch(e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+})();
+</script>
+<style>
+:root {
+    --bg-base: #f4f6fa;
+    --bg-surface: #ffffff;
+    --bg-elevated: #eef2f7;
+    --bg-step: #f8fafc;
+    --border-subtle: #dfe4ec;
+    --border-accent: #c4cbd6;
+    --text-primary: #0f172a;
+    --text-body: #334155;
+    --text-muted: #64748b;
+    --text-dim: #94a3b8;
+    --parchment: #0f172a;
+    --gold: #b08537;
+    --gold-bright: #d4a258;
+    --gold-deep: #8a6a2c;
+    --sage: #16a34a;
+    --burnt: #dc2626;
+    --steel: #1d4ed8;
+    --tan: #b45309;
+    --plum: #7c3aed;
+    --crimson: #b91c1c;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.06);
+    --shadow-md: 0 4px 14px rgba(15,23,42,0.08);
+    --shadow-lg: 0 12px 30px rgba(15,23,42,0.12);
+    --overlay-gold-soft: rgba(176,133,55,0.07);
+    --overlay-gold-strong: rgba(176,133,55,0.14);
+    --overlay-sage: rgba(22,163,74,0.08);
+    --overlay-burnt: rgba(220,38,38,0.08);
+    --overlay-steel: rgba(29,78,216,0.08);
+    --overlay-tan: rgba(180,83,9,0.08);
+    --overlay-plum: rgba(124,58,237,0.08);
+    --body-weight: 400;
+}
+[data-theme="dark"] {
+    --bg-base: #181410;
+    --bg-surface: #221c15;
+    --bg-elevated: #2a2218;
+    --bg-step: #1f1a13;
+    --border-subtle: #3a2f20;
+    --border-accent: #5a4830;
+    --text-primary: #d8cab0;
+    --text-body: #b8a888;
+    --text-muted: #8a7c64;
+    --text-dim: #5a4f3e;
+    --parchment: #e8d8a8;
+    --gold: #c89860;
+    --gold-bright: #e8b878;
+    --gold-deep: #a07840;
+    --sage: #9bb87a;
+    --burnt: #c87060;
+    --steel: #7e9eb8;
+    --tan: #c4a47e;
+    --plum: #b88aa0;
+    --crimson: #c84a4a;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3);
+    --shadow-md: 0 4px 16px rgba(0,0,0,0.4);
+    --shadow-lg: 0 12px 36px rgba(0,0,0,0.55);
+    --overlay-gold-soft: rgba(200,152,96,0.06);
+    --overlay-gold-strong: rgba(200,152,96,0.12);
+    --overlay-sage: rgba(155,184,122,0.08);
+    --overlay-burnt: rgba(200,112,96,0.08);
+    --overlay-steel: rgba(126,158,184,0.08);
+    --overlay-tan: rgba(196,164,126,0.08);
+    --overlay-plum: rgba(184,138,160,0.08);
+    --body-weight: 300;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+    font-family: 'Sarabun', 'Inter', system-ui, sans-serif;
+    background: var(--bg-base);
+    color: var(--text-body);
+    font-size: 14px;
+    line-height: 1.7;
+    min-height: 100vh;
+    font-weight: var(--body-weight);
+    transition: background-color 0.3s ease, color 0.3s ease;
+}
+[data-theme="dark"] body { background: radial-gradient(ellipse at top left, rgba(200,152,96,0.05) 0%, transparent 50%), var(--bg-base); }
+.theme-toggle {
+    position: fixed; top: 1rem; right: 1rem; z-index: 1000;
+    background: var(--bg-surface); border: 1px solid var(--border-accent);
+    color: var(--text-body); padding: 0.5rem 0.9rem; border-radius: 100px;
+    cursor: pointer; font-family: 'Sarabun', sans-serif; font-size: 12px;
+    font-weight: 500; display: flex; align-items: center; gap: 0.45rem;
+    box-shadow: var(--shadow-sm); transition: all 0.2s;
+}
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.container { display: flex; max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+.sidebar {
+    width: 240px; background: var(--bg-surface); border-right: 1px solid var(--border-subtle);
+    padding: 1.25rem 1rem; position: fixed; height: 100vh; overflow-y: auto;
+    box-shadow: var(--shadow-sm); transition: background-color 0.3s, border-color 0.3s;
+}
+[data-theme="dark"] .sidebar { background: linear-gradient(180deg, rgba(34,28,21,0.95) 0%, rgba(24,20,16,0.95) 100%); box-shadow: none; }
+.sidebar h2 {
+    font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px;
+    text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); font-weight: 600;
+}
+.sidebar-section { margin-bottom: 1.25rem; }
+.sidebar-link {
+    display: block; color: var(--text-muted); text-decoration: none;
+    padding: 0.35rem 0.5rem; font-size: 12px; border-radius: 3px;
+    transition: all 0.15s; border-left: 2px solid transparent;
+}
+.sidebar-link:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-left-color: var(--gold); }
+.sidebar-link.perm { color: var(--sage); }
+.sidebar-link.boss { color: var(--burnt); }
+.sidebar-link.system { color: var(--steel); }
+.progress-info {
+    background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    border-radius: 4px; padding: 0.75rem; margin-bottom: 1rem;
+}
+.progress-bar-bg { height: 5px; background: var(--bg-base); border-radius: 3px; overflow: hidden; margin-bottom: 0.4rem; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); width: 0%; transition: width 0.3s; }
+.progress-bar-fill.complete { background: linear-gradient(90deg, #4a7a2a, var(--sage)); }
+.progress-label { font-size: 9px; color: var(--gold); margin-bottom: 0.2rem; font-weight: 600; font-family: 'Cinzel', serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.progress-label.complete { color: var(--sage); margin-top: 0.5rem; }
+.progress-text { font-size: 10px; color: var(--text-muted); text-align: right; font-family: 'IBM Plex Mono', monospace; }
+.reset-btn, .export-btn, .import-btn {
+    width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-subtle);
+    color: var(--text-muted); padding: 0.45rem; border-radius: 3px; cursor: pointer;
+    font-size: 11px; transition: all 0.15s; margin-top: 0.4rem;
+    font-family: 'Sarabun', sans-serif; letter-spacing: 0.3px;
+}
+.reset-btn:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-color: var(--gold); }
+.export-btn { color: var(--sage); }
+.export-btn:hover { background: var(--overlay-sage); border-color: var(--sage); }
+.import-btn { color: var(--steel); }
+.import-btn:hover { background: var(--overlay-steel); border-color: var(--steel); }
+.toast {
+    position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%);
+    background: var(--bg-surface); border: 1px solid var(--sage); color: var(--sage);
+    padding: 0.7rem 1.5rem; border-radius: 3px; font-size: 12px; z-index: 1001;
+    animation: fadeInOut 3s forwards; font-family: 'Sarabun', sans-serif;
+    box-shadow: var(--shadow-md);
+}
+.toast.error { border-color: var(--burnt); color: var(--burnt); }
+@keyframes fadeInOut {
+    0% { opacity: 0; transform: translateX(-50%) translateY(20px); }
+    10% { opacity: 1; transform: translateX(-50%) translateY(0); }
+    90% { opacity: 1; }
+    100% { opacity: 0; }
+}
+.main { margin-left: 240px; flex: 1; padding: 1.75rem 2.25rem; max-width: 940px; }
+.header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); }
+.header .eyebrow { font-family: 'Cinzel', serif; color: var(--gold-deep); font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.header h1 { font-family: 'Cinzel', serif; color: var(--text-primary); font-size: 1.75rem; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 0.3rem; line-height: 1.2; }
+.header .patch { color: var(--text-muted); font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+.subtitle { color: var(--text-muted); font-size: 13px; font-style: italic; }
+.endgame-banner {
+    background: linear-gradient(90deg, var(--overlay-plum) 0%, var(--bg-elevated) 100%);
+    border: 1px solid var(--border-subtle); border-left: 3px solid var(--plum);
+    padding: 0.7rem 1rem; margin: 0 0 1.5rem 0; border-radius: 4px;
+    font-size: 12.5px; color: var(--text-body);
+}
+.endgame-banner .label { font-family: 'Cinzel', serif; color: var(--plum); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 0.5rem; font-weight: 600; }
+.endgame-banner a { color: var(--gold); text-decoration: none; font-weight: 600; }
+.summary-box {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-left: 3px solid var(--gold); border-radius: 4px;
+    padding: 1rem 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+}
+.summary-box h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 600; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.4rem; }
+.summary-item { background: var(--overlay-sage); border: 1px solid rgba(22,163,74,0.3); color: var(--sage); padding: 0.35rem 0.55rem; border-radius: 3px; font-size: 11px; font-weight: 500; }
+.info-box {
+    background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm);
+}
+.info-box h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 600; }
+.info-box ul { list-style: none; padding: 0; }
+.info-box li { padding: 0.3rem 0; font-size: 12.5px; color: var(--text-body); display: flex; align-items: flex-start; gap: 0.5rem; }
+.info-box .icon { color: var(--gold); font-size: 10px; line-height: 1.5; }
+.zone-header {
+    background: linear-gradient(90deg, var(--overlay-gold-strong) 0%, transparent 100%);
+    border-left: 3px solid var(--gold); padding: 0.55rem 1rem;
+    margin: 1.5rem 0 0.5rem; color: var(--gold-deep);
+    font-size: 13px; font-weight: 600; font-family: 'Cinzel', serif;
+    letter-spacing: 0.8px; display: flex; align-items: center; gap: 0.5rem;
+    flex-wrap: wrap; border-radius: 0 3px 3px 0;
+}
+[data-theme="dark"] .zone-header { color: var(--gold-bright); }
+.zone-header .wp {
+    background: var(--overlay-steel); color: var(--steel);
+    padding: 0.13rem 0.4rem; border-radius: 3px; font-size: 9px; font-weight: 600;
+    font-family: 'IBM Plex Mono', monospace; border: 1px solid rgba(29,78,216,0.3);
+}
+.zone-header .lvl {
+    background: var(--overlay-gold-strong); color: var(--gold);
+    padding: 0.13rem 0.4rem; border-radius: 3px; font-size: 9px;
+    font-family: 'IBM Plex Mono', monospace; border: 1px solid rgba(168,115,40,0.3);
+    margin-left: auto;
+}
+.phase-header {
+    font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px;
+    letter-spacing: 1.5px; text-transform: uppercase; margin: 1rem 0 0.3rem;
+    font-weight: 600; display: flex; align-items: center; gap: 0.4rem;
+}
+.phase-header::before { content: '◆'; color: var(--gold); font-size: 9px; }
+.step {
+    display: flex; background: var(--bg-surface); margin-bottom: 1px;
+    transition: all 0.15s; border-left: 2px solid transparent;
+    border-radius: 0 3px 3px 0;
+}
+.step:hover { background: var(--overlay-gold-soft); }
+.step.completed { opacity: 0.45; }
+.step.completed .step-content { text-decoration: line-through; text-decoration-color: var(--text-dim); }
+.step-check { width: 36px; display: flex; align-items: flex-start; justify-content: center; padding-top: 0.5rem; cursor: pointer; }
+.checkbox {
+    width: 14px; height: 14px; border: 1.5px solid var(--border-accent);
+    border-radius: 3px; display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s; background: var(--bg-base);
+}
+.step:hover .checkbox { border-color: var(--gold); }
+.step.completed .checkbox { background: var(--gold); border-color: var(--gold); }
+.step.completed .checkbox::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+.step-content { flex: 1; padding: 0.45rem 0.75rem 0.45rem 0; font-size: 13px; color: var(--text-body); }
+.step-content .action { color: var(--text-primary); font-weight: 500; }
+.step-content .npc { color: var(--tan); font-weight: 500; }
+.step-content .boss { color: var(--burnt); font-weight: 600; }
+.step-content .item { color: var(--steel); font-weight: 500; }
+.step-content .loc { color: var(--gold); font-weight: 500; }
+.step-content .skip { color: var(--text-dim); font-style: italic; }
+.step-content strong { color: var(--text-primary); font-weight: 600; }
+.reward-tag {
+    display: inline-block; background: var(--overlay-sage);
+    border: 1px solid rgba(22,163,74,0.35); color: var(--sage);
+    padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 9px;
+    margin-left: 0.4rem; font-family: 'IBM Plex Mono', monospace; font-weight: 600;
+}
+.reward-tag.craft { background: var(--overlay-gold-strong); border-color: rgba(168,115,40,0.35); color: var(--gold); }
+.reward-tag.gem { background: var(--overlay-steel); border-color: rgba(29,78,216,0.35); color: var(--steel); }
+.reward-tag.optional { background: var(--overlay-plum); border-color: rgba(124,58,237,0.35); color: var(--plum); }
+.reward-tag.perm { background: var(--overlay-sage); border-color: rgba(22,163,74,0.45); color: var(--sage); font-weight: 700; }
+.note {
+    background: var(--bg-elevated); border-left: 2px solid var(--border-accent);
+    padding: 0.5rem 0.8rem; margin: 0.3rem 0 0.3rem 38px;
+    font-size: 12px; color: var(--text-muted); font-style: italic;
+    border-radius: 0 3px 3px 0;
+}
+.note.warning { background: var(--overlay-burnt); border-left-color: var(--burnt); color: var(--burnt); font-style: normal; }
+.note.tip { background: var(--overlay-steel); border-left-color: var(--steel); color: var(--steel); font-style: normal; }
+.note.success { background: var(--overlay-sage); border-left-color: var(--sage); color: var(--sage); font-style: normal; }
+.note.new { background: var(--overlay-plum); border-left-color: var(--plum); color: var(--text-body); font-style: normal; }
+.note .label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 0.5rem; font-weight: 600; color: var(--gold); }
+.note.warning .label { color: var(--burnt); }
+.note.tip .label { color: var(--steel); }
+.note.success .label { color: var(--sage); }
+.note.new .label { color: var(--plum); }
+.footer-nav {
+    margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle);
+    display: flex; justify-content: space-between;
+    font-size: 12px; font-family: 'Cinzel', serif; letter-spacing: 1px;
+}
+.footer-nav a { color: var(--gold); text-decoration: none; text-transform: uppercase; transition: color 0.15s; font-weight: 600; }
+.site-footer {
+    text-align: center; padding: 1.75rem 1rem 1.25rem; margin-top: 2rem;
+    border-top: 1px solid var(--border-subtle); color: var(--text-muted);
+    font-size: 12px; line-height: 1.55; display: flex; flex-direction: column; align-items: center; gap: 0.65rem;
+}
+.site-footer-links { display: flex; gap: 0.5rem; flex-wrap: wrap; justify-content: center; }
+.site-footer-link {
+    display: inline-flex; align-items: center; gap: 0.35rem;
+    color: var(--gold); text-decoration: none; padding: 0.32rem 0.85rem;
+    font-size: 10px; font-weight: 600; font-family: 'Cinzel', serif;
+    letter-spacing: 1px; text-transform: uppercase; border: 1px solid var(--border-subtle);
+    border-radius: 999px; transition: all 0.15s;
+}
+.site-footer-link:hover { color: var(--gold-bright); border-color: var(--gold); background: var(--overlay-gold-soft); transform: translateY(-1px); }
+.site-footer-disclaimer { font-size: 10px; color: var(--text-dim); max-width: 480px; }
+.index-container { max-width: 980px; margin: 0 auto; padding: 3rem 1.5rem 4rem; position: relative; z-index: 1; }
+.quest-log-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; text-align: center; margin-bottom: 1.25rem; font-weight: 600; }
+.journey { display: flex; flex-direction: column; gap: 0.75rem; margin-bottom: 2.5rem; }
+.act-entry { position: relative; }
+.act-entry::before { content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px; background: linear-gradient(180deg, var(--gold-deep), var(--gold)); border-radius: 3px 0 0 3px; }
+.act-entry.final::before { background: linear-gradient(180deg, var(--gold), var(--gold-bright)); }
+.act-entry.endgame::before { background: linear-gradient(180deg, var(--plum) 0%, var(--c-fortress,#b45309) 100%); }
+.act-link {
+    display: block; background: var(--bg-surface); border: 1px solid var(--border-subtle);
+    border-left: none; border-radius: 0 6px 6px 0; padding: 1rem 1.25rem 1rem 1.5rem;
+    text-decoration: none; color: var(--text-body); transition: all 0.2s; box-shadow: var(--shadow-sm);
+}
+.act-link:hover { background: var(--overlay-gold-soft); border-color: var(--gold); transform: translateX(2px); box-shadow: var(--shadow-md); }
+.act-entry.endgame .act-link { background: linear-gradient(135deg, var(--bg-surface) 0%, var(--overlay-plum) 100%); border-color: rgba(124,58,237,0.3); }
+.act-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.5rem; gap: 1rem; flex-wrap: wrap; }
+.act-name { font-family: 'Cinzel', serif; color: var(--text-primary); font-size: 15px; font-weight: 600; }
+.act-entry.endgame .act-name { color: var(--plum); }
+.act-meta { font-family: 'IBM Plex Mono', monospace; color: var(--text-muted); font-size: 11px; }
+.act-rewards { display: flex; gap: 0.4rem; flex-wrap: wrap; }
+.reward { background: var(--overlay-gold-soft); border: 1px solid rgba(168,115,40,0.3); color: var(--gold); padding: 0.2rem 0.55rem; border-radius: 3px; font-size: 10px; font-weight: 500; font-family: 'IBM Plex Mono', monospace; }
+.reward.res { background: var(--overlay-steel); border-color: rgba(29,78,216,0.3); color: var(--steel); }
+.reward.special { background: var(--overlay-sage); border-color: rgba(22,163,74,0.35); color: var(--sage); font-weight: 600; }
+.reward.warn { background: var(--overlay-burnt); border-color: rgba(220,38,38,0.35); color: var(--burnt); }
+.reward.new { background: var(--overlay-plum); border-color: rgba(124,58,237,0.4); color: var(--plum); font-weight: 600; }
+.features { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1.5rem; box-shadow: var(--shadow-sm); }
+.features-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; text-align: center; margin-bottom: 1rem; font-weight: 600; }
+.features-list { display: flex; flex-wrap: wrap; gap: 1rem 1.5rem; justify-content: center; }
+.feature { color: var(--text-muted); font-size: 12px; font-family: 'IBM Plex Mono', monospace; }
+/* Index-specific extras */
+.index-header { text-align: center; margin-bottom: 2.5rem; padding-top: 1rem; }
+.index-header .eyebrow { font-family: 'Cinzel', serif; color: var(--gold-deep); font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; margin-bottom: 0.6rem; }
+.index-header h1 { font-family: 'Cinzel', serif; color: var(--text-primary); font-size: 2.1rem; font-weight: 700; letter-spacing: 1px; margin-bottom: 0.4rem; line-height: 1.2; }
+.index-header .subtitle { color: var(--text-muted); font-size: 13px; font-style: italic; margin-bottom: 0.3rem; }
+.index-header .patch { color: var(--text-muted); font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+.alert-banner {
+    border-radius: 4px; padding: 0.75rem 1rem; margin-bottom: 1rem; font-size: 12.5px;
+}
+.alert-banner.warning { background: var(--overlay-burnt); border: 1px solid rgba(220,38,38,0.35); border-left: 3px solid var(--burnt); color: var(--text-body); }
+.alert-banner.info { background: var(--overlay-steel); border: 1px solid rgba(29,78,216,0.35); border-left: 3px solid var(--steel); color: var(--text-body); }
+.alert-banner .alert-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-right: 0.5rem; }
+.alert-banner.warning .alert-label { color: var(--burnt); }
+.alert-banner.info .alert-label { color: var(--steel); }
+.preview-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; margin: 1rem 0 2rem; }
+.preview-card { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1rem 1.1rem; box-shadow: var(--shadow-sm); }
+.preview-card h4 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 11px; letter-spacing: 1.2px; text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 600; }
+.preview-card ul { list-style: none; padding: 0; }
+.preview-card li { font-size: 12px; color: var(--text-body); padding: 0.25rem 0; padding-left: 1rem; position: relative; }
+.preview-card li::before { content: '▸'; color: var(--gold); position: absolute; left: 0; font-size: 9px; top: 0.3rem; }
+.preview-card .bullet-key { color: var(--text-primary); font-weight: 600; }
+.section-title { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 2.5px; text-transform: uppercase; margin: 2rem 0 1rem; font-weight: 600; }
+.section-para { font-size: 13px; color: var(--text-body); margin-bottom: 1rem; line-height: 1.75; }
+@media (max-width: 900px) {
+    .sidebar { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .container { flex-direction: column; }
+    .main { margin-left: 0; padding: 1.25rem 1rem; max-width: 100%; }
+    .header h1 { font-size: 1.35rem; }
+    .index-container { padding: 2rem 1rem; }
+    .theme-toggle { top: 0.5rem; right: 0.5rem; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">☾</span>
+    <span id="theme-label">มืด</span>
+</button>
+
+<div class="index-container">
+    <div class="index-header">
+        <div class="eyebrow">Path of Exile 2 · คู่มือภาษาไทย</div>
+        <h1>คู่มือเลเวลลิ่ง PoE2<br>ฉบับภาษาไทย</h1>
+        <div class="subtitle">ภาค I–IV · ช่วงระหว่างภาค · ทุกอาชีพ</div>
+        <div class="patch">เวอร์ชั่น 0.4 · รอการอัปเดต 0.5 (Return of the Ancients)</div>
+    </div>
+
+    <div class="alert-banner warning">
+        <span class="alert-label">⚠ ก่อน Patch 0.5 · อ่านก่อนนะ</span>
+        เนื้อหาทั้งหมดในเว็บนี้อ้างอิงจากเวอร์ชัน 0.4 ที่ใช้งานอยู่ปัจจุบัน Patch 0.5 (Return of the Ancients) กำหนดออก <strong>29 พฤษภาคม 2569</strong> ส่วน patch notes จะออก <strong>21 พฤษภาคม 2569</strong>
+    </div>
+
+    <div class="alert-banner info">
+        <span class="alert-label">★ การเลเวลลิ่งจะเปลี่ยนแปลงอย่างไรใน 0.5</span>
+        ตั้งแต่ 0.5 เป็นต้นไป การนำทางจะพึ่งพา <strong>สัญญาณภาพในโลกเกม</strong> (รากไม้เรืองแสง, ป้ายบอกทาง, ร่องรอยตั๊กแตน, เครื่องหมายกระดาษ) มากกว่าการท่องจำผังโซน
+    </div>
+
+    <div class="quest-log-title">ความคืบหน้าแคมเปญ</div>
+
+    <div class="journey">
+        <div class="act-entry">
+            <a href="poe2_act1_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">Act I — Clearfell ถึง Ogham</div>
+                    <div class="act-meta">เลเวล 1–14 · ~62 ขั้นตอน</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward">+4 แต้มทักษะ</span>
+                    <span class="reward">+30 Spirit</span>
+                    <span class="reward">+20 พลังชีวิต</span>
+                    <span class="reward res">+10% ต้านทานน้ำแข็ง</span>
+                    <span class="reward special">Salvage Bench</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="act-entry">
+            <a href="poe2_act2_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">Act II — Vastiri ถึง Dreadnought</div>
+                    <div class="act-meta">เลเวล 14–29 · ~74 ขั้นตอน</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward">+4 แต้มทักษะ</span>
+                    <span class="reward res">+10% ต้านทานฟ้า</span>
+                    <span class="reward special">การยกระดับอาชีพครั้งที่ 1</span>
+                    <span class="reward">ตัวเลือก Charm/Mana</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="act-entry">
+            <a href="poe2_act3_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">Act III — Sandswept ถึง Ziggurat</div>
+                    <div class="act-meta">เลเวล 30–42 · ~70 ขั้นตอน</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward">+4 แต้มทักษะ</span>
+                    <span class="reward">+30 Spirit</span>
+                    <span class="reward res">+10% ต้านทานไฟ</span>
+                    <span class="reward special">การยกระดับอาชีพครั้งที่ 2</span>
+                    <span class="reward">ตัวเลือกถาวร</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="act-entry final">
+            <a href="poe2_act4_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">Act IV — Karui Archipelago</div>
+                    <div class="act-meta">เลเวล 42–52 · ~60 ขั้นตอน</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward">+4 แต้มทักษะ</span>
+                    <span class="reward">+5% Mana สูงสุด</span>
+                    <span class="reward special">ตัวเลือก Tattoo</span>
+                    <span class="reward special">Hideout</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="act-entry">
+            <a href="poe2_interludes_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">Interludes — V.1, V.2, V.3</div>
+                    <div class="act-meta">เลเวล 52–59</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward">+8 แต้มทักษะ</span>
+                    <span class="reward">+5% พลังชีวิตสูงสุด</span>
+                    <span class="reward">+40 Spirit</span>
+                    <span class="reward special">ไอเทม Unique ฟรี</span>
+                    <span class="reward special">7 Boons</span>
+                </div>
+            </a>
+        </div>
+
+        <div class="act-entry endgame">
+            <a href="poe2_endgame_guide.html" class="act-link">
+                <div class="act-header">
+                    <div class="act-name">★ Endgame — Return of the Ancients</div>
+                    <div class="act-meta">ก่อน Patch 0.5 · 7 ทิศทาง Compass</div>
+                </div>
+                <div class="act-rewards">
+                    <span class="reward new">Breach</span>
+                    <span class="reward new">Expedition</span>
+                    <span class="reward new">Abyss</span>
+                    <span class="reward new">Ritual</span>
+                    <span class="reward new">Delirium</span>
+                    <span class="reward new">Vaal Temple</span>
+                    <span class="reward new">The Fortress</span>
+                </div>
+            </a>
+        </div>
+    </div>
+
+    <div class="section-title">ตัวอย่างการปรับปรุงใน 0.5</div>
+    <p class="section-para">GGG แสดงตัวอย่างการเปลี่ยนแปลงแคมเปญสำหรับ Return of the Ancients ส่วนใหญ่เป็น <strong>สัญญาณนำทางภาพ</strong> ไม่ใช่การปรับโครงสร้างด่านใหม่ทั้งหมด</p>
+
+    <div class="preview-grid">
+        <div class="preview-card">
+            <h4>Act I — Clearfell (เลเวล 1–14)</h4>
+            <ul>
+                <li><span class="bullet-key">รากไม้เรืองแสง:</span> ใน Grelwood รากไม้เรืองแสงนำไปสู่ Tree of Souls; ไปตามแม่น้ำเพื่อไป Red Vale; เห็ดนำทางไป Grim Tangle</li>
+                <li><span class="bullet-key">ป้ายบอกทางและวัว:</span> ป้ายใน Hunting Grounds ชี้ไป Ogham Farmlands; ร่องรอยวัวที่ถูกจิกนำไป Crowbell</li>
+                <li><span class="bullet-key">ร่องรอยตั๊กแตน:</span> เสร็จ ritual แล้วตั๊กแตนจะชี้ทางไป Freythorn</li>
+            </ul>
+        </div>
+        <div class="preview-card">
+            <h4>Act II — Vastiri (เลเวล 14–29)</h4>
+            <ul>
+                <li><span class="bullet-key">กระดาษ Maraketh:</span> Traitor's Passage มีทางแยกที่รับประกัน ติดตามกระดาษเพื่อหา Balbala</li>
+                <li><span class="bullet-key">หัว Titan:</span> Valley of Titans แสดงหัวยักษ์ตั้งแต่เริ่มต้น แต่ละหัวนำสู่หุบเขาเส้นตรง</li>
+            </ul>
+        </div>
+        <div class="preview-card">
+            <h4>Act III — Jungle (เลเวล 30–42)</h4>
+            <ul>
+                <li><span class="bullet-key">ค่าย Explorer:</span> คุยกับนักสำรวจป่า พวกเขาจะชี้พื้นที่ถัดไปและแสดงบนแผนที่ย่อ</li>
+                <li><span class="bullet-key">ย้าย Waterways:</span> ทางเข้าย้ายจาก Infested Barrens ไป Jungle Ruins; Azak Bog อยู่ใน Waterways</li>
+                <li><span class="bullet-key">ทางออก Crypts:</span> มีเส้นทางสำรองออกจาก Venom Crypts</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="features">
+        <div class="features-title">คุณสมบัติของเว็บไซต์</div>
+        <div class="features-list">
+            <span class="feature">✓ บันทึกความคืบหน้าไว้ในเบราว์เซอร์</span>
+            <span class="feature">✓ ทุก waypoint มีการทำเครื่องหมาย</span>
+            <span class="feature">✓ ก่อน Patch 0.5 (0.4 ปัจจุบัน)</span>
+            <span class="feature">✓ รองรับมือถือ</span>
+            <span class="feature">✓ ทุกอาชีพ</span>
+            <span class="feature">✓ แนะนำเลเวลในแต่ละโซน</span>
+        </div>
+    </div>
+
+    <div class="site-footer">
+        <div>สร้างสรรค์สำหรับชุมชน PoE2 · แปลเป็นภาษาไทยจากต้นฉบับภาษาอังกฤษโดย <strong>domistae</strong></div>
+        <div class="site-footer-links">
+            <a href="https://github.com/domistae/poe2-leveling" target="_blank" class="site-footer-link">GitHub ต้นฉบับ</a>
+            <a href="poe2_act1_guide.html" class="site-footer-link">เริ่มต้นที่ Act I</a>
+        </div>
+        <div class="site-footer-disclaimer">
+            Path of Exile 2 เป็นลิขสิทธิ์ของ Grinding Gear Games · เนื้อหาแฟนสร้างอย่างไม่เป็นทางการ ·
+            เนื้อหาต้นฉบับภายใต้สัญญาอนุญาต MIT โดย domistae (github.com/domistae/poe2-leveling)
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var ic = document.getElementById('theme-icon');
+    var lb = document.getElementById('theme-label');
+    if (ic) ic.textContent = cur === 'light' ? '☀' : '☾';
+    if (lb) lb.textContent = cur === 'light' ? 'สว่าง' : 'มืด';
+})();
+function toggleTheme() {
+    var html = document.documentElement;
+    var cur = html.getAttribute('data-theme') || 'light';
+    var next = cur === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('poe2-theme', next); } catch(e) {}
+    document.getElementById('theme-icon').textContent = next === 'light' ? '☀' : '☾';
+    document.getElementById('theme-label').textContent = next === 'light' ? 'สว่าง' : 'มืด';
+}
+</script>
+</body>
+</html>

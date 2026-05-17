@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Endgame — คู่มือ PoE2 ภาษาไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function() {
+    try {
+        var saved = localStorage.getItem('poe2-theme');
+        if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+        } else {
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+        }
+    } catch(e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+})();
+</script>
+<style>
+:root {
+    --bg-base: #f4f6fa; --bg-surface: #ffffff; --bg-elevated: #eef2f7; --bg-step: #f8fafc;
+    --border-subtle: #dfe4ec; --border-accent: #c4cbd6;
+    --text-primary: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+    --parchment: #0f172a; --gold: #b08537; --gold-bright: #d4a258; --gold-deep: #8a6a2c;
+    --sage: #16a34a; --burnt: #dc2626; --steel: #1d4ed8; --tan: #b45309; --plum: #7c3aed; --crimson: #b91c1c;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.06); --shadow-md: 0 4px 14px rgba(15,23,42,0.08); --shadow-lg: 0 12px 30px rgba(15,23,42,0.12);
+    --overlay-gold-soft: rgba(176,133,55,0.07); --overlay-gold-strong: rgba(176,133,55,0.14);
+    --overlay-sage: rgba(22,163,74,0.08); --overlay-burnt: rgba(220,38,38,0.08);
+    --overlay-steel: rgba(29,78,216,0.08); --overlay-tan: rgba(180,83,9,0.08); --overlay-plum: rgba(124,58,237,0.08);
+    --body-weight: 400;
+}
+[data-theme="dark"] {
+    --bg-base: #181410; --bg-surface: #221c15; --bg-elevated: #2a2218; --bg-step: #1f1a13;
+    --border-subtle: #3a2f20; --border-accent: #5a4830;
+    --text-primary: #d8cab0; --text-body: #b8a888; --text-muted: #8a7c64; --text-dim: #5a4f3e;
+    --parchment: #e8d8a8; --gold: #c89860; --gold-bright: #e8b878; --gold-deep: #a07840;
+    --sage: #9bb87a; --burnt: #c87060; --steel: #7e9eb8; --tan: #c4a47e; --plum: #b88aa0; --crimson: #c84a4a;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow-md: 0 4px 16px rgba(0,0,0,0.4); --shadow-lg: 0 12px 36px rgba(0,0,0,0.55);
+    --overlay-gold-soft: rgba(200,152,96,0.06); --overlay-gold-strong: rgba(200,152,96,0.12);
+    --overlay-sage: rgba(155,184,122,0.08); --overlay-burnt: rgba(200,112,96,0.08);
+    --overlay-steel: rgba(126,158,184,0.08); --overlay-tan: rgba(196,164,126,0.08); --overlay-plum: rgba(184,138,160,0.08);
+    --body-weight: 300;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Sarabun', 'Inter', system-ui, sans-serif; background: var(--bg-base); color: var(--text-body); font-size: 14px; line-height: 1.7; min-height: 100vh; font-weight: var(--body-weight); transition: background-color 0.3s ease, color 0.3s ease; }
+[data-theme="dark"] body { background: radial-gradient(ellipse at top left, rgba(200,152,96,0.05) 0%, transparent 50%), var(--bg-base); }
+.theme-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 1000; background: var(--bg-surface); border: 1px solid var(--border-accent); color: var(--text-body); padding: 0.5rem 0.9rem; border-radius: 100px; cursor: pointer; font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 0.45rem; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.container { display: flex; max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+.sidebar { width: 240px; background: var(--bg-surface); border-right: 1px solid var(--border-subtle); padding: 1.25rem 1rem; position: fixed; height: 100vh; overflow-y: auto; box-shadow: var(--shadow-sm); transition: background-color 0.3s, border-color 0.3s; }
+[data-theme="dark"] .sidebar { background: linear-gradient(180deg, rgba(34,28,21,0.95) 0%, rgba(24,20,16,0.95) 100%); box-shadow: none; }
+.sidebar h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); font-weight: 600; }
+.sidebar-section { margin-bottom: 1.25rem; }
+.sidebar-link { display: block; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0.5rem; font-size: 12px; border-radius: 3px; transition: all 0.15s; border-left: 2px solid transparent; }
+.sidebar-link:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-left-color: var(--gold); }
+.sidebar-link.perm { color: var(--sage); }
+.sidebar-link.boss { color: var(--burnt); }
+.sidebar-link.system { color: var(--steel); }
+.main { margin-left: 240px; flex: 1; padding: 1.75rem 2.25rem; max-width: 940px; }
+.header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); }
+.header .eyebrow { font-family: 'Cinzel', serif; color: var(--gold-deep); font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.header h1 { font-family: 'Cinzel', serif; color: var(--text-primary); font-size: 1.75rem; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 0.3rem; line-height: 1.2; }
+.header .patch { color: var(--text-muted); font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+.alert-banner { border-radius: 4px; padding: 0.75rem 1rem; margin-bottom: 1.25rem; font-size: 12.5px; }
+.alert-banner.warning { background: var(--overlay-burnt); border: 1px solid rgba(220,38,38,0.35); border-left: 3px solid var(--burnt); color: var(--text-body); }
+.alert-banner .alert-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; font-weight: 600; margin-right: 0.5rem; }
+.alert-banner.warning .alert-label { color: var(--burnt); }
+.intro-block { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); font-size: 13px; line-height: 1.75; color: var(--text-body); }
+.toc { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.75rem; box-shadow: var(--shadow-sm); }
+.toc h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.75rem; font-weight: 600; }
+.toc-list { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.3rem; }
+.toc-list li a { display: block; color: var(--text-muted); text-decoration: none; font-size: 12px; padding: 0.3rem 0.5rem; border-radius: 3px; transition: all 0.15s; border-left: 2px solid transparent; }
+.toc-list li a:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-left-color: var(--gold); }
+.toc-list li a .dir { color: var(--text-dim); font-family: 'IBM Plex Mono', monospace; font-size: 10px; margin-left: 0.3rem; }
+.storyline { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 6px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; box-shadow: var(--shadow-sm); transition: all 0.15s; }
+.storyline:hover { box-shadow: var(--shadow-md); border-color: var(--border-accent); }
+.storyline.lg-fortress { border-left: 4px solid var(--tan); }
+.storyline.lg-vaal { border-left: 4px solid var(--crimson); }
+.storyline.lg-abyss { border-left: 4px solid var(--plum); }
+.storyline.lg-expedition { border-left: 4px solid var(--steel); }
+.storyline.lg-breach { border-left: 4px solid var(--burnt); }
+.storyline.lg-delirium { border-left: 4px solid var(--text-muted); }
+.storyline.lg-ritual { border-left: 4px solid var(--sage); }
+.storyline-header { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 0.75rem; flex-wrap: wrap; gap: 0.5rem; }
+.storyline-title { font-family: 'Cinzel', serif; font-size: 14px; font-weight: 600; color: var(--text-primary); }
+.storyline.lg-fortress .storyline-title { color: var(--tan); }
+.storyline.lg-vaal .storyline-title { color: var(--crimson); }
+.storyline.lg-abyss .storyline-title { color: var(--plum); }
+.storyline.lg-expedition .storyline-title { color: var(--steel); }
+.storyline.lg-breach .storyline-title { color: var(--burnt); }
+.storyline.lg-delirium .storyline-title { color: var(--text-muted); }
+.storyline.lg-ritual .storyline-title { color: var(--sage); }
+.storyline-dir { font-family: 'IBM Plex Mono', monospace; font-size: 10px; color: var(--text-dim); }
+.storyline-body { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.75rem; }
+.sl-field { }
+.sl-field-label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: var(--gold); font-weight: 600; margin-bottom: 0.25rem; }
+.sl-field-value { font-size: 12.5px; color: var(--text-body); }
+.sl-field-value .boss-name { color: var(--burnt); font-weight: 600; }
+.sl-field-value .npc-name { color: var(--tan); }
+.sl-field-value .craft-name { color: var(--gold); font-weight: 500; }
+.sl-field-value .npc-list { display: flex; flex-wrap: wrap; gap: 0.3rem; margin-top: 0.2rem; }
+.sl-field-value .npc-tag { background: var(--overlay-tan); border: 1px solid rgba(180,83,9,0.3); color: var(--tan); padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 10px; font-family: 'IBM Plex Mono', monospace; }
+.footer-nav { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; font-size: 12px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+.footer-nav a { color: var(--gold); text-decoration: none; text-transform: uppercase; transition: color 0.15s; font-weight: 600; }
+.site-footer { text-align: center; padding: 1.75rem 1rem 1.25rem; margin-top: 2rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 12px; line-height: 1.55; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
+.site-footer-disclaimer { font-size: 10px; color: var(--text-dim); max-width: 480px; }
+@media (max-width: 900px) {
+    .sidebar { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .container { flex-direction: column; }
+    .main { margin-left: 0; padding: 1.25rem 1rem; max-width: 100%; }
+    .header h1 { font-size: 1.35rem; }
+    .theme-toggle { top: 0.5rem; right: 0.5rem; }
+    .storyline-body { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">☾</span>
+    <span id="theme-label">มืด</span>
+</button>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <h2>สารบัญ</h2>
+            <a href="#fortress" class="sidebar-link">I. The Fortress</a>
+            <a href="#vaal" class="sidebar-link">II. Vaal Temple</a>
+            <a href="#abyss" class="sidebar-link">III. Abyss</a>
+            <a href="#expedition" class="sidebar-link">IV. Expedition</a>
+            <a href="#breach" class="sidebar-link">V. Breach</a>
+            <a href="#delirium" class="sidebar-link">VI. Delirium</a>
+            <a href="#ritual" class="sidebar-link">VII. Ritual</a>
+        </div>
+        <div class="sidebar-section">
+            <h2>บอส Pinnacle</h2>
+            <a href="#fortress" class="sidebar-link boss">Arbiter of Ash</a>
+            <a href="#vaal" class="sidebar-link boss">The Maven</a>
+            <a href="#abyss" class="sidebar-link boss">Ulaman / Amanamu</a>
+            <a href="#expedition" class="sidebar-link boss">Olroth</a>
+            <a href="#breach" class="sidebar-link boss">Breachlords (×5)</a>
+            <a href="#delirium" class="sidebar-link boss">Omniphobia / Kosis</a>
+            <a href="#ritual" class="sidebar-link boss">The Trialmaster</a>
+        </div>
+        <div class="sidebar-section">
+            <h2>นำทาง</h2>
+            <a href="poe2_interludes_guide.html" class="sidebar-link">← Interludes</a>
+            <a href="index.html" class="sidebar-link">หน้าหลัก</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div class="eyebrow">คู่มือ Endgame PoE2</div>
+            <h1>★ Endgame — Return of the Ancients</h1>
+            <div class="patch">ก่อน Patch 0.5 · 7 ทิศทาง Compass</div>
+        </div>
+
+        <div class="alert-banner warning">
+            <span class="alert-label">⚠ ก่อน Patch 0.5</span>
+            เนื้อหานี้อ้างอิงจาก Endgame เวอร์ชัน 0.4 Patch 0.5 (Return of the Ancients) ออก <strong>29 พฤษภาคม 2569</strong> จะปรับโครงสร้าง endgame อย่างมีนัยสำคัญ
+        </div>
+
+        <div class="intro-block">
+            Endgame ของ PoE2 เวอร์ชัน 0.4 หมุนรอบ <strong>Atlas</strong> แบ่งออกเป็น <strong>7 ทิศทาง Compass</strong> แต่ละทิศมีกลไก league เฉพาะ ตัวเลือก crafting และบอส pinnacle ของตัวเอง เมื่อจบแคมเปญและ Interludes คุณจะเข้าสู่ระบบแผนที่ซึ่งเป็นหัวใจของ endgame
+        </div>
+
+        <div class="toc">
+            <h3>7 ทิศทาง Compass</h3>
+            <ul class="toc-list">
+                <li><a href="#fortress">I. The Fortress <span class="dir">ตะวันตกเฉียงเหนือ</span></a></li>
+                <li><a href="#vaal">II. Vaal Temple <span class="dir">เหนือ</span></a></li>
+                <li><a href="#abyss">III. Abyss <span class="dir">ตะวันออก</span></a></li>
+                <li><a href="#expedition">IV. Expedition <span class="dir">ตะวันออกเฉียงใต้</span></a></li>
+                <li><a href="#breach">V. Breach <span class="dir">ใต้</span></a></li>
+                <li><a href="#delirium">VI. Delirium <span class="dir">ตะวันตกเฉียงใต้</span></a></li>
+                <li><a href="#ritual">VII. Ritual <span class="dir">ตะวันตก</span></a></li>
+            </ul>
+        </div>
+
+        <!-- THE FORTRESS -->
+        <div class="storyline lg-fortress" id="fortress">
+            <div class="storyline-header">
+                <div class="storyline-title">I. The Fortress</div>
+                <div class="storyline-dir">ตะวันตกเฉียงเหนือ</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">รุกราน Fortress ด้วยการใช้ฐาน บุกโจมตีสิ่งอำนวยความสะดวกของศัตรู</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">The Arbiter of Ash</span> (ปัจจุบัน boss สูงสุดใน 0.4)</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Mastercraft</span> — Eldritch Currency, Conqueror's Exalted Orb</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">
+                        <div class="npc-list">
+                            <span class="npc-tag">Helena</span>
+                            <span class="npc-tag">Alva</span>
+                            <span class="npc-tag">Niko</span>
+                            <span class="npc-tag">Einhar</span>
+                            <span class="npc-tag">Jun</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- VAAL TEMPLE -->
+        <div class="storyline lg-vaal" id="vaal">
+            <div class="storyline-header">
+                <div class="storyline-title">II. Vaal Temple</div>
+                <div class="storyline-dir">เหนือ</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">สะสม Vaal Fragments เปิด Temple ชั้นต่างๆ, ปรับปรุงห้อง</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">The Maven</span> (หลัง 0.5 จะมีการเปลี่ยนแปลง)</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Vaal Orbs</span>, Corrupted items, Double-corruptions</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">
+                        <div class="npc-list">
+                            <span class="npc-tag">Atziri's Ghost</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ABYSS -->
+        <div class="storyline lg-abyss" id="abyss">
+            <div class="storyline-header">
+                <div class="storyline-title">III. Abyss</div>
+                <div class="storyline-dir">ตะวันออก</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">ตามรอยร่องลึก Abyss, เปิด Abyssal Troves</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">Ulaman, Sovereign of the Well</span> / <span class="boss-name">Amanamu, Liege of the Lightless</span></div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Abyssal Jewels</span></div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">ไม่มี NPC เฉพาะ ใช้ floor drops</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- EXPEDITION -->
+        <div class="storyline lg-expedition" id="expedition">
+            <div class="storyline-header">
+                <div class="storyline-title">IV. Expedition</div>
+                <div class="storyline-dir">ตะวันออกเฉียงใต้</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">ระเบิดดินเพื่อค้นหาซากโบราณวัตถุ Kalguuran, สั่งซื้อจาก NPCs</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">Olroth, Origin of the Fall</span></div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Rog crafting</span>, Tujen rerolling, Dannig bartering, Gwennen gambling</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">
+                        <div class="npc-list">
+                            <span class="npc-tag">Rog</span>
+                            <span class="npc-tag">Tujen</span>
+                            <span class="npc-tag">Dannig</span>
+                            <span class="npc-tag">Gwennen</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- BREACH -->
+        <div class="storyline lg-breach" id="breach">
+            <div class="storyline-header">
+                <div class="storyline-title">V. Breach</div>
+                <div class="storyline-dir">ใต้</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">เปิด Breach Hands ด้วยการสังหารมอนสเตอร์อย่างรวดเร็ว</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value">
+                        <span class="boss-name">Xoph</span>, <span class="boss-name">Tul</span>, <span class="boss-name">Esh</span>, <span class="boss-name">Uul-Netol</span>, <span class="boss-name">Chayula</span> (Breachlords)
+                    </div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Breach Splinters</span> → Breachstone → Breachlord fight</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">ไม่มี NPC หลัก</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- DELIRIUM -->
+        <div class="storyline lg-delirium" id="delirium">
+            <div class="storyline-header">
+                <div class="storyline-title">VI. Delirium</div>
+                <div class="storyline-dir">ตะวันตกเฉียงใต้</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">Delirium Mirror ปกคลุมแผนที่ด้วยหมอก สังหารมอนสเตอร์เพื่อ simulacrum splinters</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">Omniphobia</span>, <span class="boss-name">Kosis</span> (The Simulacrum bosses)</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Cluster Jewels</span> จาก Delirium orbs</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">ไม่มี NPC หลัก</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- RITUAL -->
+        <div class="storyline lg-ritual" id="ritual">
+            <div class="storyline-header">
+                <div class="storyline-title">VII. Ritual</div>
+                <div class="storyline-dir">ตะวันตก</div>
+            </div>
+            <div class="storyline-body">
+                <div class="sl-field">
+                    <div class="sl-field-label">กลไก</div>
+                    <div class="sl-field-value">เติมพลัง Ritual Altars ด้วยการสังหาร, ซื้อไอเทมด้วย Tribute</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">บอส Pinnacle</div>
+                    <div class="sl-field-value"><span class="boss-name">The Trialmaster</span></div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">ระบบ Crafting</div>
+                    <div class="sl-field-value"><span class="craft-name">Ritual Splinters</span> → Omens, Reroll pool</div>
+                </div>
+                <div class="sl-field">
+                    <div class="sl-field-label">NPCs</div>
+                    <div class="sl-field-value">
+                        <div class="npc-list">
+                            <span class="npc-tag">The Trialmaster (บทสนทนา)</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-nav">
+            <a href="poe2_interludes_guide.html">← Interludes</a>
+            <a href="index.html">หน้าหลัก →</a>
+        </div>
+
+        <div class="site-footer">
+            <div>ต้นฉบับภาษาอังกฤษโดย <strong>domistae</strong> · github.com/domistae/poe2-leveling · สัญญาอนุญาต MIT</div>
+            <div class="site-footer-disclaimer">Path of Exile 2 เป็นลิขสิทธิ์ของ Grinding Gear Games · เนื้อหาแฟนสร้างอย่างไม่เป็นทางการ</div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var ic = document.getElementById('theme-icon');
+    var lb = document.getElementById('theme-label');
+    if (ic) ic.textContent = cur === 'light' ? '☀' : '☾';
+    if (lb) lb.textContent = cur === 'light' ? 'สว่าง' : 'มืด';
+})();
+function toggleTheme() {
+    var html = document.documentElement;
+    var cur = html.getAttribute('data-theme') || 'light';
+    var next = cur === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('poe2-theme', next); } catch(e) {}
+    document.getElementById('theme-icon').textContent = next === 'light' ? '☀' : '☾';
+    document.getElementById('theme-label').textContent = next === 'light' ? 'สว่าง' : 'มืด';
+}
+</script>
+</body>
+</html>

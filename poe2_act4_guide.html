@@ -1,0 +1,610 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ภาค IV — คู่มือเลเวลลิ่ง PoE2 ภาษาไทย</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Sarabun:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<script>
+(function() {
+    try {
+        var saved = localStorage.getItem('poe2-theme');
+        if (saved === 'light' || saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', saved);
+        } else {
+            var prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+            document.documentElement.setAttribute('data-theme', prefersLight ? 'light' : 'dark');
+        }
+    } catch(e) { document.documentElement.setAttribute('data-theme', 'dark'); }
+})();
+</script>
+<style>
+:root {
+    --bg-base: #f4f6fa; --bg-surface: #ffffff; --bg-elevated: #eef2f7; --bg-step: #f8fafc;
+    --border-subtle: #dfe4ec; --border-accent: #c4cbd6;
+    --text-primary: #0f172a; --text-body: #334155; --text-muted: #64748b; --text-dim: #94a3b8;
+    --parchment: #0f172a; --gold: #b08537; --gold-bright: #d4a258; --gold-deep: #8a6a2c;
+    --sage: #16a34a; --burnt: #dc2626; --steel: #1d4ed8; --tan: #b45309; --plum: #7c3aed; --crimson: #b91c1c;
+    --shadow-sm: 0 1px 2px rgba(15,23,42,0.06); --shadow-md: 0 4px 14px rgba(15,23,42,0.08); --shadow-lg: 0 12px 30px rgba(15,23,42,0.12);
+    --overlay-gold-soft: rgba(176,133,55,0.07); --overlay-gold-strong: rgba(176,133,55,0.14);
+    --overlay-sage: rgba(22,163,74,0.08); --overlay-burnt: rgba(220,38,38,0.08);
+    --overlay-steel: rgba(29,78,216,0.08); --overlay-tan: rgba(180,83,9,0.08); --overlay-plum: rgba(124,58,237,0.08);
+    --body-weight: 400;
+}
+[data-theme="dark"] {
+    --bg-base: #181410; --bg-surface: #221c15; --bg-elevated: #2a2218; --bg-step: #1f1a13;
+    --border-subtle: #3a2f20; --border-accent: #5a4830;
+    --text-primary: #d8cab0; --text-body: #b8a888; --text-muted: #8a7c64; --text-dim: #5a4f3e;
+    --parchment: #e8d8a8; --gold: #c89860; --gold-bright: #e8b878; --gold-deep: #a07840;
+    --sage: #9bb87a; --burnt: #c87060; --steel: #7e9eb8; --tan: #c4a47e; --plum: #b88aa0; --crimson: #c84a4a;
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.3); --shadow-md: 0 4px 16px rgba(0,0,0,0.4); --shadow-lg: 0 12px 36px rgba(0,0,0,0.55);
+    --overlay-gold-soft: rgba(200,152,96,0.06); --overlay-gold-strong: rgba(200,152,96,0.12);
+    --overlay-sage: rgba(155,184,122,0.08); --overlay-burnt: rgba(200,112,96,0.08);
+    --overlay-steel: rgba(126,158,184,0.08); --overlay-tan: rgba(196,164,126,0.08); --overlay-plum: rgba(184,138,160,0.08);
+    --body-weight: 300;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'Sarabun', 'Inter', system-ui, sans-serif; background: var(--bg-base); color: var(--text-body); font-size: 14px; line-height: 1.7; min-height: 100vh; font-weight: var(--body-weight); transition: background-color 0.3s ease, color 0.3s ease; }
+[data-theme="dark"] body { background: radial-gradient(ellipse at top left, rgba(200,152,96,0.05) 0%, transparent 50%), var(--bg-base); }
+.theme-toggle { position: fixed; top: 1rem; right: 1rem; z-index: 1000; background: var(--bg-surface); border: 1px solid var(--border-accent); color: var(--text-body); padding: 0.5rem 0.9rem; border-radius: 100px; cursor: pointer; font-family: 'Sarabun', sans-serif; font-size: 12px; font-weight: 500; display: flex; align-items: center; gap: 0.45rem; box-shadow: var(--shadow-sm); transition: all 0.2s; }
+.theme-toggle:hover { border-color: var(--gold); color: var(--gold); transform: translateY(-1px); box-shadow: var(--shadow-md); }
+.container { display: flex; max-width: 1240px; margin: 0 auto; position: relative; z-index: 1; }
+.sidebar { width: 240px; background: var(--bg-surface); border-right: 1px solid var(--border-subtle); padding: 1.25rem 1rem; position: fixed; height: 100vh; overflow-y: auto; box-shadow: var(--shadow-sm); transition: background-color 0.3s, border-color 0.3s; }
+[data-theme="dark"] .sidebar { background: linear-gradient(180deg, rgba(34,28,21,0.95) 0%, rgba(24,20,16,0.95) 100%); box-shadow: none; }
+.sidebar h2 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; text-transform: uppercase; letter-spacing: 2px; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border-subtle); font-weight: 600; }
+.sidebar-section { margin-bottom: 1.25rem; }
+.sidebar-link { display: block; color: var(--text-muted); text-decoration: none; padding: 0.35rem 0.5rem; font-size: 12px; border-radius: 3px; transition: all 0.15s; border-left: 2px solid transparent; }
+.sidebar-link:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-left-color: var(--gold); }
+.sidebar-link.perm { color: var(--sage); }
+.sidebar-link.boss { color: var(--burnt); }
+.sidebar-link.system { color: var(--steel); }
+.progress-info { background: var(--bg-elevated); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 0.75rem; margin-bottom: 1rem; }
+.progress-bar-bg { height: 5px; background: var(--bg-base); border-radius: 3px; overflow: hidden; margin-bottom: 0.4rem; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold-deep), var(--gold-bright)); width: 0%; transition: width 0.3s; }
+.progress-bar-fill.complete { background: linear-gradient(90deg, #4a7a2a, var(--sage)); }
+.progress-label { font-size: 9px; color: var(--gold); margin-bottom: 0.2rem; font-weight: 600; font-family: 'Cinzel', serif; letter-spacing: 1.5px; text-transform: uppercase; }
+.progress-label.complete { color: var(--sage); margin-top: 0.5rem; }
+.progress-text { font-size: 10px; color: var(--text-muted); text-align: right; font-family: 'IBM Plex Mono', monospace; }
+.reset-btn { width: 100%; background: var(--bg-elevated); border: 1px solid var(--border-subtle); color: var(--text-muted); padding: 0.45rem; border-radius: 3px; cursor: pointer; font-size: 11px; transition: all 0.15s; margin-top: 0.4rem; font-family: 'Sarabun', sans-serif; letter-spacing: 0.3px; }
+.reset-btn:hover { background: var(--overlay-gold-soft); color: var(--text-primary); border-color: var(--gold); }
+.toast { position: fixed; bottom: 20px; left: 50%; transform: translateX(-50%); background: var(--bg-surface); border: 1px solid var(--sage); color: var(--sage); padding: 0.7rem 1.5rem; border-radius: 3px; font-size: 12px; z-index: 1001; animation: fadeInOut 3s forwards; font-family: 'Sarabun', sans-serif; box-shadow: var(--shadow-md); }
+.toast.error { border-color: var(--burnt); color: var(--burnt); }
+@keyframes fadeInOut { 0% { opacity: 0; transform: translateX(-50%) translateY(20px); } 10% { opacity: 1; transform: translateX(-50%) translateY(0); } 90% { opacity: 1; } 100% { opacity: 0; } }
+.main { margin-left: 240px; flex: 1; padding: 1.75rem 2.25rem; max-width: 940px; }
+.header { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border-subtle); }
+.header .eyebrow { font-family: 'Cinzel', serif; color: var(--gold-deep); font-size: 10px; letter-spacing: 3.5px; text-transform: uppercase; margin-bottom: 0.4rem; }
+.header h1 { font-family: 'Cinzel', serif; color: var(--text-primary); font-size: 1.75rem; font-weight: 600; letter-spacing: 0.8px; margin-bottom: 0.3rem; line-height: 1.2; }
+.header .patch { color: var(--text-muted); font-size: 11px; font-family: 'IBM Plex Mono', monospace; }
+.summary-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-left: 3px solid var(--gold); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+.summary-box h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 600; }
+.summary-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.4rem; }
+.summary-item { background: var(--overlay-sage); border: 1px solid rgba(22,163,74,0.3); color: var(--sage); padding: 0.35rem 0.55rem; border-radius: 3px; font-size: 11px; font-weight: 500; }
+.info-box { background: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: 4px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; box-shadow: var(--shadow-sm); }
+.info-box h3 { font-family: 'Cinzel', serif; color: var(--gold); font-size: 10px; letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 0.6rem; font-weight: 600; }
+.info-box ul { list-style: none; padding: 0; }
+.info-box li { padding: 0.3rem 0; font-size: 12.5px; color: var(--text-body); display: flex; align-items: flex-start; gap: 0.5rem; }
+.info-box .icon { color: var(--gold); font-size: 10px; line-height: 1.5; }
+.zone-header { background: linear-gradient(90deg, var(--overlay-gold-strong) 0%, transparent 100%); border-left: 3px solid var(--gold); padding: 0.55rem 1rem; margin: 1.5rem 0 0.5rem; color: var(--gold-deep); font-size: 13px; font-weight: 600; font-family: 'Cinzel', serif; letter-spacing: 0.8px; display: flex; align-items: center; gap: 0.5rem; flex-wrap: wrap; border-radius: 0 3px 3px 0; }
+[data-theme="dark"] .zone-header { color: var(--gold-bright); }
+.zone-header .wp { background: var(--overlay-steel); color: var(--steel); padding: 0.13rem 0.4rem; border-radius: 3px; font-size: 9px; font-weight: 600; font-family: 'IBM Plex Mono', monospace; border: 1px solid rgba(29,78,216,0.3); }
+.zone-header .lvl { background: var(--overlay-gold-strong); color: var(--gold); padding: 0.13rem 0.4rem; border-radius: 3px; font-size: 9px; font-family: 'IBM Plex Mono', monospace; border: 1px solid rgba(168,115,40,0.3); margin-left: auto; }
+.step { display: flex; background: var(--bg-surface); margin-bottom: 1px; transition: all 0.15s; border-left: 2px solid transparent; border-radius: 0 3px 3px 0; }
+.step:hover { background: var(--overlay-gold-soft); }
+.step.completed { opacity: 0.45; }
+.step.completed .step-content { text-decoration: line-through; text-decoration-color: var(--text-dim); }
+.step-check { width: 36px; display: flex; align-items: flex-start; justify-content: center; padding-top: 0.5rem; cursor: pointer; }
+.checkbox { width: 14px; height: 14px; border: 1.5px solid var(--border-accent); border-radius: 3px; display: flex; align-items: center; justify-content: center; transition: all 0.15s; background: var(--bg-base); }
+.step:hover .checkbox { border-color: var(--gold); }
+.step.completed .checkbox { background: var(--gold); border-color: var(--gold); }
+.step.completed .checkbox::after { content: '✓'; color: white; font-size: 10px; font-weight: bold; }
+.step-content { flex: 1; padding: 0.45rem 0.75rem 0.45rem 0; font-size: 13px; color: var(--text-body); }
+.step-content .action { color: var(--text-primary); font-weight: 500; }
+.step-content .npc { color: var(--tan); font-weight: 500; }
+.step-content .boss { color: var(--burnt); font-weight: 600; }
+.step-content .item { color: var(--steel); font-weight: 500; }
+.step-content .loc { color: var(--gold); font-weight: 500; }
+.step-content .skip { color: var(--text-dim); font-style: italic; }
+.step-content strong { color: var(--text-primary); font-weight: 600; }
+.reward-tag { display: inline-block; background: var(--overlay-sage); border: 1px solid rgba(22,163,74,0.35); color: var(--sage); padding: 0.1rem 0.4rem; border-radius: 3px; font-size: 9px; margin-left: 0.4rem; font-family: 'IBM Plex Mono', monospace; font-weight: 600; }
+.reward-tag.craft { background: var(--overlay-gold-strong); border-color: rgba(168,115,40,0.35); color: var(--gold); }
+.reward-tag.gem { background: var(--overlay-steel); border-color: rgba(29,78,216,0.35); color: var(--steel); }
+.reward-tag.optional { background: var(--overlay-plum); border-color: rgba(124,58,237,0.35); color: var(--plum); }
+.reward-tag.perm { background: var(--overlay-sage); border-color: rgba(22,163,74,0.45); color: var(--sage); font-weight: 700; }
+.note { background: var(--bg-elevated); border-left: 2px solid var(--border-accent); padding: 0.5rem 0.8rem; margin: 0.3rem 0 0.3rem 38px; font-size: 12px; color: var(--text-muted); font-style: italic; border-radius: 0 3px 3px 0; }
+.note.warning { background: var(--overlay-burnt); border-left-color: var(--burnt); color: var(--burnt); font-style: normal; }
+.note.tip { background: var(--overlay-steel); border-left-color: var(--steel); color: var(--steel); font-style: normal; }
+.note.success { background: var(--overlay-sage); border-left-color: var(--sage); color: var(--sage); font-style: normal; }
+.note.new { background: var(--overlay-plum); border-left-color: var(--plum); color: var(--text-body); font-style: normal; }
+.note .label { font-family: 'Cinzel', serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; margin-right: 0.5rem; font-weight: 600; color: var(--gold); }
+.note.warning .label { color: var(--burnt); }
+.note.tip .label { color: var(--steel); }
+.note.success .label { color: var(--sage); }
+.note.new .label { color: var(--plum); }
+.footer-nav { margin-top: 2rem; padding-top: 1rem; border-top: 1px solid var(--border-subtle); display: flex; justify-content: space-between; font-size: 12px; font-family: 'Cinzel', serif; letter-spacing: 1px; }
+.footer-nav a { color: var(--gold); text-decoration: none; text-transform: uppercase; transition: color 0.15s; font-weight: 600; }
+.site-footer { text-align: center; padding: 1.75rem 1rem 1.25rem; margin-top: 2rem; border-top: 1px solid var(--border-subtle); color: var(--text-muted); font-size: 12px; line-height: 1.55; display: flex; flex-direction: column; align-items: center; gap: 0.65rem; }
+.site-footer-disclaimer { font-size: 10px; color: var(--text-dim); max-width: 480px; }
+@media (max-width: 900px) {
+    .sidebar { position: relative; width: 100%; height: auto; border-right: none; border-bottom: 1px solid var(--border-subtle); }
+    .container { flex-direction: column; }
+    .main { margin-left: 0; padding: 1.25rem 1rem; max-width: 100%; }
+    .header h1 { font-size: 1.35rem; }
+    .theme-toggle { top: 0.5rem; right: 0.5rem; }
+}
+</style>
+</head>
+<body>
+<button class="theme-toggle" onclick="toggleTheme()">
+    <span id="theme-icon">☾</span>
+    <span id="theme-label">มืด</span>
+</button>
+
+<div class="container">
+    <div class="sidebar">
+        <div class="sidebar-section">
+            <div class="progress-info">
+                <div class="progress-label" id="progress-label">ความคืบหน้า</div>
+                <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+                <div class="progress-text" id="progress-text">0 / 0</div>
+            </div>
+            <button class="reset-btn" onclick="resetProgress()">↺ รีเซ็ตความคืบหน้า</button>
+        </div>
+        <div class="sidebar-section">
+            <h2>สารบัญ</h2>
+            <a href="#kingsmarch" class="sidebar-link">Kingsmarch</a>
+            <a href="#whakapanu" class="sidebar-link">Whakapanu Island</a>
+            <a href="#shrike" class="sidebar-link">Shrike Island</a>
+            <a href="#prison" class="sidebar-link">Abandoned Prison</a>
+            <a href="#isle-of-kin" class="sidebar-link">Isle of Kin</a>
+            <a href="#eye" class="sidebar-link">Eye of Hinekora</a>
+            <a href="#halls" class="sidebar-link">Halls of the Dead</a>
+            <a href="#kedge" class="sidebar-link">Kedge Bay</a>
+            <a href="#journeys-end" class="sidebar-link">Journey's End</a>
+            <a href="#arastas" class="sidebar-link">Arastas</a>
+            <a href="#excavation" class="sidebar-link">The Excavation</a>
+            <a href="#ngakanu" class="sidebar-link">Ngakanu</a>
+        </div>
+        <div class="sidebar-section">
+            <h2>รางวัลถาวร</h2>
+            <a href="#kingsmarch" class="sidebar-link perm">Hideout + การซื้อขาย</a>
+            <a href="#isle-of-kin" class="sidebar-link perm">Support Gem ระดับ 4 (Mimok)</a>
+            <a href="#eye" class="sidebar-link perm">+5% Mana สูงสุด</a>
+            <a href="#halls" class="sidebar-link perm">+2 แต้มทักษะ (Hinekora)</a>
+            <a href="#halls" class="sidebar-link perm">Tattoo (เลือก)</a>
+            <a href="#journeys-end" class="sidebar-link perm">+2 แต้มทักษะ (Omniphobia)</a>
+        </div>
+        <div class="sidebar-section">
+            <h2>นำทาง</h2>
+            <a href="poe2_act3_guide.html" class="sidebar-link">← ภาค III</a>
+            <a href="index.html" class="sidebar-link">หน้าหลัก</a>
+            <a href="poe2_interludes_guide.html" class="sidebar-link">Interludes →</a>
+        </div>
+    </div>
+
+    <div class="main">
+        <div class="header">
+            <div class="eyebrow">คู่มือเลเวลลิ่ง PoE2</div>
+            <h1>ภาค IV — Karui Archipelago</h1>
+            <div class="patch">ก่อน Patch 0.5 · เลเวล 42–52 · ทุกอาชีพ</div>
+        </div>
+
+        <div class="summary-box">
+            <h3>รางวัลถาวร</h3>
+            <div class="summary-grid">
+                <div class="summary-item">+8 แต้มทักษะอาวุธ (รวมทั้งภาค)</div>
+                <div class="summary-item">+5% Mana สูงสุด</div>
+                <div class="summary-item">+1 ช่อง Tattoo (Halls of the Dead)</div>
+                <div class="summary-item">Hideout + การซื้อขาย (ผ่าน Ange)</div>
+                <div class="summary-item">การเข้าถึงแผนที่ Endgame</div>
+                <div class="summary-item">+2 แต้มทักษะ (Omniphobia ใหม่ 0.4)</div>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>แนวทางการเดินทาง</h3>
+            <ul>
+                <li><span class="icon">◆</span>ชิ้นส่วนอาวุธและตำแหน่ง Matiki สุ่มข้ามสี่เกาะ บทสนทนาใน Kingsmarch บอกตำแหน่ง</li>
+                <li><span class="icon">◆</span>Magma Twins: ลำดับการสังหารกำหนดรางวัล (ฆ่าฟ้าก่อน = Ruby Ring; ฆ่าไฟก่อน = Topaz Ring)</li>
+                <li><span class="icon">◆</span>Mimok the Enslaved ดรอป Support Gem ระดับ 4 รับประกัน</li>
+                <li><span class="icon">◆</span>แนะนำ Tattoo ใน Halls: +5% ต้านทานไฟ/น้ำแข็ง/ฟ้า หรือ +5 Str/Dex/Int</li>
+            </ul>
+        </div>
+
+        <!-- KINGSMARCH -->
+        <div class="zone-header" id="kingsmarch">Kingsmarch <span class="wp">เมืองหลัก</span> <span class="lvl">ระดับ 42</span></div>
+
+        <div class="step" data-id="s1">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Doryani</span></div>
+        </div>
+        <div class="step" data-id="s2">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">ดำเนินต่อไปในเมือง</span>, คุยกับ <span class="npc">Alva</span> (กับ Rog)</div>
+        </div>
+        <div class="step" data-id="s3">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Rog</span> ในบ้านเพื่อเช่าเรือ</div>
+        </div>
+        <div class="step" data-id="s4">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Makoru</span> บนเรือเพื่อเลือกจุดหมาย</div>
+        </div>
+
+        <!-- WHAKAPANU ISLAND -->
+        <div class="zone-header" id="whakapanu">Whakapanu Island <span class="lvl">ระดับ 42–43</span></div>
+
+        <div class="step" data-id="s5">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> โจรสลัดหินบนชายฝั่ง → <span class="item">Torn Map 2/4</span> <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s6">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Shark Pit: <span class="boss">Great White One</span> → Shark Fin <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s7">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Crabshell Cavern: <span class="boss">Clawcrunch</span> → Support Gem 4 <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s8">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Singing Caverns</span></div>
+        </div>
+        <div class="step" data-id="s9">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Beckoning Clam → <span class="item">Humming Pearl</span> (ให้ Rog) <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s10">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Diamora, Song of Death</span> → Fragment (สุ่ม)</div>
+        </div>
+        <div class="step" data-id="s11">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Hooded One</span>, เทเลพอร์ตกลับเมือง</div>
+        </div>
+
+        <!-- KINGSMARCH — Hideout -->
+        <div class="zone-header">Kingsmarch — Hideout <span class="wp">ถาวร</span></div>
+
+        <div class="step" data-id="s12">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Ange</span> → <span class="item">Shoreline Hideout</span></div>
+        </div>
+        <div class="step" data-id="s13">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">ทำ Hideout ให้สะอาด</span>, คุยกับ <span class="npc">Ange</span> → ปลดล็อค Hideout + การซื้อขาย <span class="reward-tag perm">PERM</span></div>
+        </div>
+
+        <!-- SHRIKE ISLAND -->
+        <div class="zone-header" id="shrike">Shrike Island <span class="lvl">ระดับ 43–44</span></div>
+
+        <div class="step" data-id="s14">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Corpse Nest (Impaled Karui) → <span class="item">Torn Map 4/4</span> <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s15">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Scourge of the Skies</span> → Fragment (สุ่ม)</div>
+        </div>
+        <div class="step" data-id="s16">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Hooded One</span>, เทเลพอร์ต, แล่นต่อ</div>
+        </div>
+
+        <!-- ABANDONED PRISON -->
+        <div class="zone-header" id="prison">Abandoned Prison <span class="lvl">ระดับ 44</span></div>
+
+        <div class="step" data-id="s17">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหารมอนสเตอร์</span>จนได้ <span class="item">Chapel Key</span> ดรอป</div>
+        </div>
+        <div class="step" data-id="s18">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เปิด Chapel</span>, สังหาร <span class="boss">Forael</span>, ใช้ <span class="item">Goddess of Justice</span> → รางวัลเลือกขวด</div>
+        </div>
+        <div class="step" data-id="s19">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Solitary Confinement</span></div>
+        </div>
+        <div class="step" data-id="s20">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">The Prisoner</span> → Fragment (สุ่ม)</div>
+        </div>
+        <div class="step" data-id="s21">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Hooded One</span>, แล่นไป <span class="loc">Isle of Kin</span></div>
+        </div>
+
+        <!-- ISLE OF KIN -->
+        <div class="zone-header" id="isle-of-kin">Isle of Kin <span class="lvl">ระดับ 45</span></div>
+
+        <div class="step" data-id="s22">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Flayed Sailor ใกล้ฝั่ง → <span class="item">Torn Map 3/4</span> <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s23">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Beast Pen → Skill + Support Gem <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s24">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Mimok the Enslaved</span> → Support Gem ระดับ 4 รับประกัน <span class="reward-tag perm">PERM</span></div>
+        </div>
+        <div class="step" data-id="s25">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Primal Arena: <span class="boss">Blind Beast</span> → Greater Blank Rune (0.4) <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s26">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Volcanic Warrens</span></div>
+        </div>
+
+        <!-- VOLCANIC WARRENS -->
+        <div class="zone-header">Volcanic Warrens <span class="lvl">ระดับ 45–46</span></div>
+
+        <div class="step" data-id="s27">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Volcanic Nest: <span class="boss">Magma Twins</span> — ฆ่าฟ้าก่อน → Ruby Ring <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s28">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ทางเลือก)</span> <span class="boss">Magma Twins</span> — ฆ่าไฟก่อน → Topaz Ring <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s29">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Krutog, Lord of Kin</span></div>
+        </div>
+        <div class="step" data-id="s30">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คลิกกรง</span>, ปล่อย <span class="npc">Matiki</span></div>
+        </div>
+        <div class="step" data-id="s31">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เทเลพอร์ต</span>ไป <span class="loc">Kingsmarch</span></div>
+        </div>
+
+        <!-- EYE OF HINEKORA -->
+        <div class="zone-header" id="eye">Eye of Hinekora <span class="lvl">ระดับ 46–47</span></div>
+
+        <div class="step" data-id="s32">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Matiki</span> ในเมือง, คลิกบ่อน้ำ</div>
+        </div>
+        <div class="step" data-id="s33">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> หีบหลังน้ำตก → Skill Gem 12 + Spirit Gem 12 <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s34">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">ผ่าน</span> 3 การทดสอบ: ไฟ, ธรรมชาติ, น้ำแข็ง</div>
+        </div>
+        <div class="step" data-id="s35">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content">แท่นบูชา Silent Hall (แสดงความเคารพ), คุยกับ <span class="npc">Navali</span> → +5% Mana สูงสุด <span class="reward-tag perm">PERM</span></div>
+        </div>
+        <div class="step" data-id="s36">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Halls of the Dead</span></div>
+        </div>
+
+        <!-- HALLS OF THE DEAD -->
+        <div class="zone-header" id="halls">Halls of the Dead <span class="lvl">ระดับ 47</span></div>
+
+        <div class="step" data-id="s37">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content">Trial of Ngakanu (3 การทดสอบในแบบ clover-leaf), ปล้น <span class="item">Blank Tattoos</span></div>
+        </div>
+        <div class="step" data-id="s38">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">ต่อสู้กับ</span> <span class="boss">Yama the White</span></div>
+        </div>
+        <div class="step" data-id="s39">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Trial of Ancestors</span></div>
+        </div>
+
+        <!-- TRIAL OF ANCESTORS -->
+        <div class="zone-header">Trial of Ancestors <span class="lvl">ระดับ 47–48</span></div>
+
+        <div class="step" data-id="s40">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Hinekora</span> → +2 แต้มทักษะ <span class="reward-tag perm">PERM</span></div>
+        </div>
+        <div class="step" data-id="s41">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เลือก Tattoo</span>: +5% ต้านทานไฟ/น้ำแข็ง/ฟ้า (แนะนำ) หรือ +5 Str/Dex/Int <span class="reward-tag perm">PERM</span></div>
+        </div>
+        <div class="step" data-id="s42">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เทเลพอร์ต</span>, แล่นไป <span class="loc">Kedge Bay</span></div>
+        </div>
+
+        <!-- KEDGE BAY -->
+        <div class="zone-header" id="kedge">Kedge Bay <span class="lvl">ระดับ 47–48</span></div>
+
+        <div class="step" data-id="s43">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Dead Man's Chest / Smuggler's Stash → <span class="item">Torn Map 1/4</span> <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s44">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เข้า</span> <span class="loc">Journey's End</span></div>
+        </div>
+
+        <!-- JOURNEY'S END -->
+        <div class="zone-header" id="journeys-end">Journey's End <span class="lvl">ระดับ 48–49</span></div>
+
+        <div class="step" data-id="s45">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Tujen</span></div>
+        </div>
+        <div class="step" data-id="s46">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Captain Harlin</span>, ปล้น <span class="item">Verisium</span></div>
+        </div>
+        <div class="step" data-id="s47">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เทเลพอร์ตไปจุดเริ่ม</span>, คุยกับ <span class="npc">Freya Hartlin</span></div>
+        </div>
+        <div class="step" data-id="s48">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เมือง</span> → <span class="npc">Dannig</span> → <span class="item">Verisium Spikes</span></div>
+        </div>
+        <div class="step" data-id="s49">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">กลับ Journey's End</span> → <span class="npc">Freya</span></div>
+        </div>
+        <div class="step" data-id="s50">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content">Totem → <span class="action">สังหาร</span> <span class="boss">Omniphobia</span> → +2 แต้มทักษะ (ใหม่ใน 0.4) <span class="reward-tag perm">PERM</span></div>
+        </div>
+        <div class="step" data-id="s51">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">คุยกับ</span> <span class="npc">Tujen</span> ในเมืองเพื่อรับรางวัล</div>
+        </div>
+
+        <!-- PLUNDER'S POINT -->
+        <div class="zone-header">Plunder's Point (ไม่บังคับ)</div>
+
+        <div class="step" data-id="s52">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> ให้ 4 แผนที่แก่ <span class="npc">Makoru</span> → แล่น → <span class="npc">Dannig</span> → Expedition <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+
+        <!-- ARASTAS -->
+        <div class="zone-header" id="arastas">Arastas <span class="lvl">ระดับ 49–50</span></div>
+
+        <div class="step" data-id="s53">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="npc">Missionari Lorandis</span> → ตามไป → ทำลาย shield</div>
+        </div>
+        <div class="step" data-id="s54">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="skip">(ไม่บังคับ)</span> Evening/Morning Bells → Regal 3 อัน แต่ละข้าง <span class="reward-tag optional">ตัวเลือก</span></div>
+        </div>
+        <div class="step" data-id="s55">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Torvian</span> → เข้า <span class="loc">Excavation</span></div>
+        </div>
+
+        <!-- THE EXCAVATION -->
+        <div class="zone-header" id="excavation">The Excavation <span class="lvl">ระดับ 50–51</span></div>
+
+        <div class="step" data-id="s56">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Benedictus</span>, คุยกับ <span class="npc">Hooded One</span></div>
+        </div>
+        <div class="step" data-id="s57">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">แล่น</span>ไป <span class="loc">Ngakanu</span></div>
+        </div>
+
+        <!-- NGAKANU -->
+        <div class="zone-header" id="ngakanu">Ngakanu → Heart of the Tribe <span class="lvl">ระดับ 51</span></div>
+
+        <div class="step" data-id="s58">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">นำทาง</span>ในเขาวงกต → <span class="loc">Heart of the Tribe</span></div>
+        </div>
+        <div class="step" data-id="s59">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Tavaki</span>, คุยกับเขา</div>
+        </div>
+        <div class="step" data-id="s60">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">เทเลพอร์ตเมือง</span> → <span class="npc">Rhodri</span> → แล่นไปสุดท้าย</div>
+        </div>
+
+        <!-- ACT 4 FINALE -->
+        <div class="zone-header">Act IV Finale <span class="lvl">ระดับ 52</span></div>
+
+        <div class="step" data-id="s61">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">สังหาร</span> <span class="boss">Zarokh</span> (บอสสุดท้ายภาค IV)</div>
+        </div>
+        <div class="step" data-id="s62">
+            <div class="step-check"><div class="checkbox"></div></div>
+            <div class="step-content"><span class="action">กลับมา</span>, คุยกับ <span class="npc">Hooded One</span> → ปลดล็อค Interludes</div>
+        </div>
+        <div class="note success"><span class="label">เสร็จสิ้น</span>ภาค IV เสร็จสมบูรณ์ — ดำเนินต่อไปยัง Interludes</div>
+
+        <div class="footer-nav">
+            <a href="poe2_act3_guide.html">← ภาค III</a>
+            <a href="poe2_interludes_guide.html">Interludes →</a>
+        </div>
+
+        <div class="site-footer">
+            <div>ต้นฉบับภาษาอังกฤษโดย <strong>domistae</strong> · github.com/domistae/poe2-leveling · สัญญาอนุญาต MIT</div>
+            <div class="site-footer-disclaimer">Path of Exile 2 เป็นลิขสิทธิ์ของ Grinding Gear Games · เนื้อหาแฟนสร้างอย่างไม่เป็นทางการ</div>
+        </div>
+    </div>
+</div>
+
+<script>
+(function() {
+    var cur = document.documentElement.getAttribute('data-theme') || 'light';
+    var ic = document.getElementById('theme-icon');
+    var lb = document.getElementById('theme-label');
+    if (ic) ic.textContent = cur === 'light' ? '☀' : '☾';
+    if (lb) lb.textContent = cur === 'light' ? 'สว่าง' : 'มืด';
+})();
+function toggleTheme() {
+    var html = document.documentElement;
+    var cur = html.getAttribute('data-theme') || 'light';
+    var next = cur === 'light' ? 'dark' : 'light';
+    html.setAttribute('data-theme', next);
+    try { localStorage.setItem('poe2-theme', next); } catch(e) {}
+    document.getElementById('theme-icon').textContent = next === 'light' ? '☀' : '☾';
+    document.getElementById('theme-label').textContent = next === 'light' ? 'สว่าง' : 'มืด';
+}
+
+var PAGE_KEY = 'poe2-progress-act4';
+var steps = document.querySelectorAll('.step');
+var total = steps.length;
+var checked = {};
+try { checked = JSON.parse(localStorage.getItem(PAGE_KEY) || '{}'); } catch(e) {}
+
+function updateProgress() {
+    var done = Object.values(checked).filter(Boolean).length;
+    var pct = total > 0 ? Math.round(done / total * 100) : 0;
+    var fill = document.getElementById('progress-fill');
+    var text = document.getElementById('progress-text');
+    var label = document.getElementById('progress-label');
+    if (fill) { fill.style.width = pct + '%'; if (pct===100) fill.classList.add('complete'); else fill.classList.remove('complete'); }
+    if (text) text.textContent = done + ' / ' + total;
+    if (label && pct===100) { label.textContent = 'เสร็จสมบูรณ์!'; label.classList.add('complete'); }
+}
+
+steps.forEach(function(step) {
+    var id = step.dataset.id;
+    if (checked[id]) step.classList.add('completed');
+    step.querySelector('.step-check').addEventListener('click', function() {
+        checked[id] = !checked[id];
+        step.classList.toggle('completed', checked[id]);
+        try { localStorage.setItem(PAGE_KEY, JSON.stringify(checked)); } catch(e) {}
+        updateProgress();
+    });
+});
+
+function resetProgress() {
+    checked = {};
+    steps.forEach(function(s) { s.classList.remove('completed'); });
+    try { localStorage.removeItem(PAGE_KEY); } catch(e) {}
+    updateProgress();
+    showToast('รีเซ็ตความคืบหน้าแล้ว');
+}
+
+function showToast(msg, isError) {
+    var t = document.createElement('div');
+    t.className = 'toast' + (isError ? ' error' : '');
+    t.textContent = msg;
+    document.body.appendChild(t);
+    setTimeout(function() { t.remove(); }, 3000);
+}
+
+updateProgress();
+</script>
+</body>
+</html>
